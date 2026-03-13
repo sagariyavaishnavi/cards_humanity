@@ -1,0 +1,9 @@
+{
+  "presets": [
+    "babel-preset-medusa-package"
+  ],
+  "ignore": [
+    "**/__tests__",
+    "**/__mocks__"
+  ]
+}

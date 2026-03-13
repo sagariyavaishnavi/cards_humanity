@@ -1,0 +1,32 @@
+// @ts-nocheck
+import express from 'express';
+import payload from 'payload';
+import dotenv from 'dotenv';
+import path from 'path';
+
+dotenv.config();
+const app = express();
+
+// Redirect root to Admin panel
+app.get('/', (_, res) => {
+  res.redirect('/admin');
+});
+
+const start = async () => {
+  // Initialize Payload
+  await payload.init({
+    secret: process.env.PAYLOAD_SECRET || 'YOUR_SECRET_HERE',
+    express: app,
+    onInit: async () => {
+      payload.logger.info(`Payload Admin URL: ${payload.getAdminURL()}`);
+    },
+  });
+
+  // Add your own express routes here
+
+  app.listen(3000, async () => {
+    payload.logger.info(`Server listening on port 3000`);
+  });
+};
+
+start();

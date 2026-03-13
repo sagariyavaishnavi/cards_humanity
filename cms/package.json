@@ -1,0 +1,30 @@
+{
+  "name": "cah-cms",
+  "version": "1.0.0",
+  "description": "Payload CMS for Cards Against Humanity",
+  "main": "src/server.ts",
+  "scripts": {
+    "dev": "payload dev",
+    "build": "payload build",
+    "serve": "payload serve",
+    "generate:types": "payload generate:types",
+    "generate:graphQLSchema": "payload generate:graphQLSchema"
+  },
+  "dependencies": {
+    "@payloadcms/bundler-webpack": "^1.0.7",
+    "@payloadcms/db-mongodb": "^3.79.0",
+    "@payloadcms/db-postgres": "^3.79.0",
+    "@payloadcms/richtext-slate": "^3.79.0",
+    "axios": "^1.13.6",
+    "dotenv": "latest",
+    "express": "latest",
+    "payload": "^3.79.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.4.0",
+    "nodemon": "latest",
+    "ts-node": "latest",
+    "typescript": "latest"
+  }
+}
